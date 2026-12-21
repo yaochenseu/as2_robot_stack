@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "as2-mind"
+version = "0.1.0"
+description = "Unitree As2 + PiPER X Human-Like Unified Dual-System Embodied Agent"
+requires-python = ">=3.10"
+dependencies = [
+    "numpy",
+    "scipy",
+    "httpx",
+    "websockets",
+    "pyyaml",
+]
+
+[tool.setuptools.packages.find]
+include = ["as2_mind*", "sim*"]
+
+[tool.pytest.ini_options]
+markers = [
+    "live: live MuJoCo + LLM E2E tests",
+]
+

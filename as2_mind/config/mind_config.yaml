@@ -1,0 +1,54 @@
+models:
+  slow:
+    model: "deepseek-flash"
+    api_base: "https://api.deepseek.com/v1"
+    api_key_env: "DEEPSEEK_API_KEY"
+    thinking_mode: "high"
+    temperature: 0.2
+    max_tokens: 2048
+    timeout_s: 60.0
+  fast:
+    model: "deepseek-flash"
+    api_base: "https://api.deepseek.com/v1"
+    api_key_env: "DEEPSEEK_API_KEY"
+    thinking_mode: "disabled"
+    temperature: 0.1
+    max_tokens: 1024
+    timeout_s: 45.0
+
+voice:
+  ws_url: "wss://maas.qianwenaiapi.com/api-ws/v1/realtime?model=qwen3.8-omni-flash-realtime"
+  api_key_env: "QWEN_MAAS_API_KEY"
+  voice: "Tina"
+
+endpoints:
+  hmi_ws_url: "ws://127.0.0.1:8080/ws"
+  follow_base_url: "http://127.0.0.1:8090"
+  arm_base_url: "http://127.0.0.1:8091"
+  web_dashboard_url: "http://127.0.0.1:8088"
+
+shm:
+  head_path: "/dev/shm/as2_head_rgbd.bin"
+  wrist_path: "/dev/shm/as2_wrist_rgbd.bin"
+
+paths:
+  db_path: "/home/yzc/as2_mind/data/memory.sqlite"
+  trace_dir: "/home/yzc/as2_mind/data/traces"
+  capture_dir: "/home/yzc/as2_mind/data/captures"
+  calibration_path: "/home/yzc/as2_mind/config/calibration.json"
+  scene_manifest_path: "/home/yzc/as2_mind/sim/scenes/scene_manifest.json"
+
+runtime:
+  default_floor: "floor1"
+  max_trunk_entries: 28
+  rua_max_steps: 7
+  escalation_budget: 2
+
+stroll:
+  enabled: true
+  poll_interval_s: 0.45
+  decision_cooldown_s: 1.6
+  lookahead_interval_s: 2.0
+  reid_cooldown_s: 2.0
+  dual_frame_delay_s: 0.4
+  lease_path: "/tmp/as2_motion_lease.json"

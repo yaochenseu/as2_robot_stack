@@ -1,0 +1,55 @@
+# AS2 + 禾赛 JT128：lidar_localization_ros2 定位参数（3D NDT）
+# 说明：点云/IMU frame 都是 hesai_lidar；IMU 单位 m/s^2（重力沿 +y）。
+/**:
+  ros__parameters:
+    registration_method: NDT_OMP
+    score_threshold: 6.0
+    ndt_resolution: 1.0
+    ndt_step_size: 0.1
+    ndt_num_threads: 4
+    ndt_max_iterations: 30
+    transform_epsilon: 0.01
+
+    voxel_leaf_size: 0.25
+    enable_scan_voxel_filter: true
+    scan_max_range: 60.0
+    scan_min_range: 0.8
+    scan_period: 0.1
+    cloud_queue_depth: 1
+
+    use_pcd_map: true
+    map_path: "/home/unitree/ros2_ws/as2_nav/data/maps/as2_map_sor_full.pcd"
+    set_initial_pose: false
+    initial_pose_x: 0.0
+    initial_pose_y: 0.0
+    initial_pose_z: 0.0
+    initial_pose_qx: 0.0
+    initial_pose_qy: 0.0
+    initial_pose_qz: 0.0
+    initial_pose_qw: 1.0
+
+    use_odom: false
+    use_twist_prediction: true
+    twist_prediction_use_angular_velocity: false
+    max_twist_prediction_dt: 0.25
+
+    use_imu_preintegration: true
+    imu_preintegration_use_base_frame_transform: true
+    imu_accel_scale: 1.0
+    imu_dual_queue_enabled: true
+
+    use_continuous_time_deskew: true
+    point_timestamp_unit: auto
+
+    enable_reinitialization_request_output: true
+    enable_reinitialization_request_latch: true
+
+    publish_tf: true
+    enable_map_odom_tf: false
+    global_frame_id: world
+    odom_frame_id: odom
+    base_frame_id: base_link
+
+    enable_timer_publishing: false
+    pose_publish_frequency: 20.0
+    enable_debug: true

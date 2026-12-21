@@ -1,0 +1,347 @@
+<mujoco model="as2">
+  <compiler angle="radian" meshdir="/media/yzc/F/DOGcode/my/follow/unitree/unitree_mujoco/unitree_robots/as2/meshes/" />
+
+    <default>
+      <default class="hip_joint">
+        <joint damping="0.2" armature="0.026" frictionloss="1.0" />
+      </default>
+      <default class="thigh_joint">
+        <joint damping="0.2" armature="0.026" frictionloss="1.0" />
+      </default>
+      <default class="calf_joint">
+        <joint damping="0.5" armature="0.038" frictionloss="2.0" />
+      </default>
+      <default class="collision">
+        <geom group="3" priority="1" condim="6" />
+      </default>
+      <!--  -->
+      <default class="foot">
+          <geom group="3" priority="1" condim="6"  friction="1.0 0.01 0.001"/>
+      </default>
+  </default>
+
+  <asset>
+    <texture type="skybox" builtin="gradient" rgb1="0.58 0.76 0.95" rgb2="0.88 0.93 0.98" width="512" height="512" />
+    <texture type="2d" name="plaza_paving" builtin="checker" mark="edge"
+             rgb1="0.76 0.77 0.74" rgb2="0.70 0.71 0.68" markrgb="0.58 0.59 0.56" width="512" height="512" />
+    <material name="plaza_mat" texture="plaza_paving" texuniform="true" texrepeat="1 1" reflectance="0.06" />
+
+    <mesh name="base_link" content_type="model/stl" file="base_link.STL" />
+    <mesh name="FL_hip" content_type="model/stl" file="FL_hip.STL" />
+    <mesh name="FL_thigh" content_type="model/stl" file="FL_thigh.STL" />
+    <mesh name="FL_calf" content_type="model/stl" file="FL_calf.STL" />
+    <mesh name="FL_foot" content_type="model/stl" file="FL_foot.STL" />
+    <mesh name="FR_hip" content_type="model/stl" file="FR_hip.STL" />
+    <mesh name="FR_thigh" content_type="model/stl" file="FR_thigh.STL" />
+    <mesh name="FR_calf" content_type="model/stl" file="FR_calf.STL" />
+    <mesh name="FR_foot" content_type="model/stl" file="FR_foot.STL" />
+    <mesh name="RL_hip" content_type="model/stl" file="RL_hip.STL" />
+    <mesh name="RL_thigh" content_type="model/stl" file="RL_thigh.STL" />
+    <mesh name="RL_calf" content_type="model/stl" file="RL_calf.STL" />
+    <mesh name="RL_foot" content_type="model/stl" file="RL_foot.STL" />
+    <mesh name="RR_hip" content_type="model/stl" file="RR_hip.STL" />
+    <mesh name="RR_thigh" content_type="model/stl" file="RR_thigh.STL" />
+    <mesh name="RR_calf" content_type="model/stl" file="RR_calf.STL" />
+    <mesh name="RR_foot" content_type="model/stl" file="RR_foot.STL" />
+  </asset>
+
+  <worldbody>
+    <light pos="10 -8 18" dir="-0.35 0.25 -0.9" directional="true" diffuse="0.95 0.93 0.88" castshadow="true" />
+    <light pos="-6 12 14" dir="0.3 -0.4 -0.85" directional="true" diffuse="0.35 0.38 0.42" castshadow="false" />
+    <geom name="ground" type="plane" size="60 60 0.1" pos="0 0 0" material="plaza_mat" condim="3" group="0" />
+    <body name="obs_rect_0_curb_north_rail" pos="13.000 1.300 0.600" quat="1.00000 0.00000 0.00000 0.00000">
+      <geom name="obs_rect_geom_0" type="box" size="15.500 0.250 0.600" rgba="0.450 0.480 0.520 1.000" group="0" />
+    </body>
+    <body name="obs_rect_1_bus_stop_1" pos="9.000 -1.000 1.100" quat="1.00000 0.00000 0.00000 0.00000">
+      <geom name="obs_rect_geom_1" type="box" size="2.500 0.600 1.100" rgba="0.560 0.540 0.500 1.000" group="0" />
+    </body>
+    <body name="obs_rect_2_barrier_2" pos="19.750 -0.950 0.650" quat="1.00000 0.00000 0.00000 0.00000">
+      <geom name="obs_rect_geom_2" type="box" size="2.250 0.520 0.650" rgba="0.750 0.420 0.180 1.000" group="0" />
+    </body>
+    <body name="obs_circ_0_curb_tree_1" pos="3.200 -4.500 0">
+      <geom name="obs_circ_geom_0" type="cylinder" size="0.450 1.200" pos="0 0 1.200" rgba="0.350 0.550 0.380 1.000" group="0" />
+      <geom name="obs_circ_crown_0" type="sphere" size="0.810" pos="0 0 2.650" rgba="0.24 0.50 0.26 0.92" contype="0" conaffinity="0" group="0" />
+    </body>
+    <body name="obs_circ_1_curb_tree_2" pos="14.500 -4.800 0">
+      <geom name="obs_circ_geom_1" type="cylinder" size="0.450 1.200" pos="0 0 1.200" rgba="0.350 0.550 0.380 1.000" group="0" />
+      <geom name="obs_circ_crown_1" type="sphere" size="0.810" pos="0 0 2.650" rgba="0.24 0.50 0.26 0.92" contype="0" conaffinity="0" group="0" />
+    </body>
+    <body name="obs_circ_2_curb_tree_3" pos="25.500 -4.200 0">
+      <geom name="obs_circ_geom_2" type="cylinder" size="0.450 1.200" pos="0 0 1.200" rgba="0.350 0.550 0.380 1.000" group="0" />
+      <geom name="obs_circ_crown_2" type="sphere" size="0.810" pos="0 0 2.650" rgba="0.24 0.50 0.26 0.92" contype="0" conaffinity="0" group="0" />
+    </body>
+    <body name="human_owner" mocap="true" pos="2.000 0.000 0.000">
+      <!-- Left & right legs (z: 0.0..0.85m, directly inside RealSense D455 & Hesai slice) -->
+      <geom name="human_owner_leg_l" type="capsule" fromto="0 0.10 0.08 0 0.09 0.82" size="0.075" rgba="0.140 0.220 0.360 1.000" group="0"/>
+      <geom name="human_owner_leg_r" type="capsule" fromto="0 -0.10 0.08 0 -0.09 0.82" size="0.075" rgba="0.140 0.220 0.360 1.000" group="0"/>
+      <!-- Torso (z: 0.85..1.42m) -->
+      <geom name="human_owner_torso" type="cylinder" size="0.16 0.28" pos="0 0 1.14" rgba="0.900 0.340 0.140 1.000" group="0"/>
+      <!-- Shoulders / arms -->
+      <geom name="human_owner_arm_l" type="capsule" fromto="0 0.21 1.34 0 0.22 0.84" size="0.05" rgba="0.900 0.340 0.140 1.000" group="0"/>
+      <geom name="human_owner_arm_r" type="capsule" fromto="0 -0.21 1.34 0 -0.22 0.84" size="0.05" rgba="0.900 0.340 0.140 1.000" group="0"/>
+      <!-- Head (z: 1.58m) -->
+      <geom name="human_owner_head" type="sphere" size="0.115" pos="0 0 1.58" rgba="0.90 0.75 0.62 1" group="0"/>
+      <geom name="human_owner_belt" type="cylinder" size="0.165 0.05" pos="0 0 0.88" rgba="0.98 0.78 0.10 1" group="0"/>
+      <geom name="human_owner_visor" type="box" size="0.06 0.09 0.04" pos="0.11 0 1.60" rgba="0.15 0.15 0.18 1" group="0"/>
+    </body>
+    <body name="human_crowd_0" mocap="true" pos="-45.000 -45.000 0.000">
+      <!-- Left & right legs (z: 0.0..0.85m, directly inside RealSense D455 & Hesai slice) -->
+      <geom name="human_crowd_0_leg_l" type="capsule" fromto="0 0.10 0.08 0 0.09 0.82" size="0.075" rgba="0.200 0.220 0.250 1.000" group="0"/>
+      <geom name="human_crowd_0_leg_r" type="capsule" fromto="0 -0.10 0.08 0 -0.09 0.82" size="0.075" rgba="0.200 0.220 0.250 1.000" group="0"/>
+      <!-- Torso (z: 0.85..1.42m) -->
+      <geom name="human_crowd_0_torso" type="cylinder" size="0.16 0.28" pos="0 0 1.14" rgba="0.200 0.440 0.680 1.000" group="0"/>
+      <!-- Shoulders / arms -->
+      <geom name="human_crowd_0_arm_l" type="capsule" fromto="0 0.21 1.34 0 0.22 0.84" size="0.05" rgba="0.200 0.440 0.680 1.000" group="0"/>
+      <geom name="human_crowd_0_arm_r" type="capsule" fromto="0 -0.21 1.34 0 -0.22 0.84" size="0.05" rgba="0.200 0.440 0.680 1.000" group="0"/>
+      <!-- Head (z: 1.58m) -->
+      <geom name="human_crowd_0_head" type="sphere" size="0.115" pos="0 0 1.58" rgba="0.90 0.75 0.62 1" group="0"/>
+      <geom name="human_crowd_0_visor" type="box" size="0.05 0.08 0.035" pos="0.10 0 1.58" rgba="0.12 0.12 0.14 1" group="0"/>
+    </body>
+    <body name="human_crowd_1" mocap="true" pos="-47.000 -45.000 0.000">
+      <!-- Left & right legs (z: 0.0..0.85m, directly inside RealSense D455 & Hesai slice) -->
+      <geom name="human_crowd_1_leg_l" type="capsule" fromto="0 0.10 0.08 0 0.09 0.82" size="0.075" rgba="0.200 0.220 0.250 1.000" group="0"/>
+      <geom name="human_crowd_1_leg_r" type="capsule" fromto="0 -0.10 0.08 0 -0.09 0.82" size="0.075" rgba="0.200 0.220 0.250 1.000" group="0"/>
+      <!-- Torso (z: 0.85..1.42m) -->
+      <geom name="human_crowd_1_torso" type="cylinder" size="0.16 0.28" pos="0 0 1.14" rgba="0.240 0.560 0.480 1.000" group="0"/>
+      <!-- Shoulders / arms -->
+      <geom name="human_crowd_1_arm_l" type="capsule" fromto="0 0.21 1.34 0 0.22 0.84" size="0.05" rgba="0.240 0.560 0.480 1.000" group="0"/>
+      <geom name="human_crowd_1_arm_r" type="capsule" fromto="0 -0.21 1.34 0 -0.22 0.84" size="0.05" rgba="0.240 0.560 0.480 1.000" group="0"/>
+      <!-- Head (z: 1.58m) -->
+      <geom name="human_crowd_1_head" type="sphere" size="0.115" pos="0 0 1.58" rgba="0.90 0.75 0.62 1" group="0"/>
+      <geom name="human_crowd_1_visor" type="box" size="0.05 0.08 0.035" pos="0.10 0 1.58" rgba="0.12 0.12 0.14 1" group="0"/>
+    </body>
+    <body name="human_crowd_2" mocap="true" pos="-49.000 -45.000 0.000">
+      <!-- Left & right legs (z: 0.0..0.85m, directly inside RealSense D455 & Hesai slice) -->
+      <geom name="human_crowd_2_leg_l" type="capsule" fromto="0 0.10 0.08 0 0.09 0.82" size="0.075" rgba="0.200 0.220 0.250 1.000" group="0"/>
+      <geom name="human_crowd_2_leg_r" type="capsule" fromto="0 -0.10 0.08 0 -0.09 0.82" size="0.075" rgba="0.200 0.220 0.250 1.000" group="0"/>
+      <!-- Torso (z: 0.85..1.42m) -->
+      <geom name="human_crowd_2_torso" type="cylinder" size="0.16 0.28" pos="0 0 1.14" rgba="0.480 0.380 0.620 1.000" group="0"/>
+      <!-- Shoulders / arms -->
+      <geom name="human_crowd_2_arm_l" type="capsule" fromto="0 0.21 1.34 0 0.22 0.84" size="0.05" rgba="0.480 0.380 0.620 1.000" group="0"/>
+      <geom name="human_crowd_2_arm_r" type="capsule" fromto="0 -0.21 1.34 0 -0.22 0.84" size="0.05" rgba="0.480 0.380 0.620 1.000" group="0"/>
+      <!-- Head (z: 1.58m) -->
+      <geom name="human_crowd_2_head" type="sphere" size="0.115" pos="0 0 1.58" rgba="0.90 0.75 0.62 1" group="0"/>
+      <geom name="human_crowd_2_visor" type="box" size="0.05 0.08 0.035" pos="0.10 0 1.58" rgba="0.12 0.12 0.14 1" group="0"/>
+    </body>
+    <body name="human_crowd_3" mocap="true" pos="-51.000 -45.000 0.000">
+      <!-- Left & right legs (z: 0.0..0.85m, directly inside RealSense D455 & Hesai slice) -->
+      <geom name="human_crowd_3_leg_l" type="capsule" fromto="0 0.10 0.08 0 0.09 0.82" size="0.075" rgba="0.200 0.220 0.250 1.000" group="0"/>
+      <geom name="human_crowd_3_leg_r" type="capsule" fromto="0 -0.10 0.08 0 -0.09 0.82" size="0.075" rgba="0.200 0.220 0.250 1.000" group="0"/>
+      <!-- Torso (z: 0.85..1.42m) -->
+      <geom name="human_crowd_3_torso" type="cylinder" size="0.16 0.28" pos="0 0 1.14" rgba="0.450 0.480 0.520 1.000" group="0"/>
+      <!-- Shoulders / arms -->
+      <geom name="human_crowd_3_arm_l" type="capsule" fromto="0 0.21 1.34 0 0.22 0.84" size="0.05" rgba="0.450 0.480 0.520 1.000" group="0"/>
+      <geom name="human_crowd_3_arm_r" type="capsule" fromto="0 -0.21 1.34 0 -0.22 0.84" size="0.05" rgba="0.450 0.480 0.520 1.000" group="0"/>
+      <!-- Head (z: 1.58m) -->
+      <geom name="human_crowd_3_head" type="sphere" size="0.115" pos="0 0 1.58" rgba="0.90 0.75 0.62 1" group="0"/>
+      <geom name="human_crowd_3_visor" type="box" size="0.05 0.08 0.035" pos="0.10 0 1.58" rgba="0.12 0.12 0.14 1" group="0"/>
+    </body>
+    <body name="goal_marker" mocap="true" pos="0 0 -5">
+      <geom name="goal_disc" type="cylinder" size="0.22 0.012" pos="0 0 0.02"
+            rgba="0.12 0.88 0.36 0.85" contype="0" conaffinity="0" group="2"/>
+      <geom name="goal_arrow" type="box" size="0.20 0.035 0.015" pos="0.20 0 0.03"
+            rgba="0.10 0.95 0.40 0.92" contype="0" conaffinity="0" group="2"/>
+    </body>
+    <body name="uwb_marker" mocap="true" pos="0 0 -5">
+      <geom name="uwb_dot" type="sphere" size="0.12" pos="0 0 0.14"
+            rgba="0.98 0.80 0.10 0.78" contype="0" conaffinity="0" group="2"/>
+    </body>
+
+    <body name="base_link" pos="0 0 0.5">
+      <inertial pos="0.044369 -0.000876 0.019816" quat="0.005232195097 0.7796883397 -0.007223862494 -0.6261042508" mass="11.178" diaginertia="0.2048465722 0.1841109913 0.05007884732" />
+      <joint name="floating_base_joint" type="free" />
+      <site name="imu" pos="-0.0 0 0.0" />
+      <!-- Hesai 128-line forward-hemisphere LiDAR housing (measured [0.283, 0, 0.078]) -->
+      <site name="hesai_lidar_site" pos="0.283 0 0.078" size="0.015" rgba="0.1 0.8 1.0 0.8"/>
+      <geom name="hesai_dome" type="sphere" size="0.044" pos="0.283 0 0.078" rgba="0.12 0.14 0.18 1" contype="0" conaffinity="0" group="1"/>
+      <geom name="as2_dir_arrow" type="box" size="0.11 0.025 0.008" pos="0.12 0 0.095" rgba="0.10 0.78 0.96 1" contype="0" conaffinity="0" group="1"/>
+
+      <!-- RealSense D455 上装(平视): 深度 87x58 @1280x720, 彩色 86x57 @1280x720 -->
+      <camera name="d455_depth" pos="0.315 0 0.1520" xyaxes="0 -1 0 0 0 1" fovy="58" />
+      <camera name="d455_color" pos="0.315 0.0125 0.1520" xyaxes="0 -1 0 0 0 1" fovy="57" />
+      <!-- D455 外壳可视化 29x124x26mm, 不参与碰撞(contype/conaffinity=0) -->
+      <geom name="d455_body" type="box" size="0.0145 0.062 0.013" pos="0.315 0 0.1520" rgba="0.18 0.18 0.19 1" contype="0" conaffinity="0" group="1"/>
+      <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.79216 0.81961 0.93333 1" mesh="base_link" />
+      <geom size="0.1 0.112 0.07" pos="0 0 0.006" type="box" rgba="0.79216 0.81961 0.93333 1" group="3" />
+      <geom size="0.043" pos="0.283 0 0.078" rgba="0.79216 0.81961 0.93333 1" group="3" />
+      <geom size="0.045 0.03" pos="0.23 0 0.085" quat="0.667463 0 0.744643 0" type="cylinder" rgba="0.79216 0.81961 0.93333 1" group="3" />
+      <body name="FL_hip" pos="0.2119 0.06 0">
+        <inertial pos="-0.0046547 -0.0088505 3.4235e-05" quat="0.5630624785 -0.5548251872 -0.4404258849 0.4256227166" mass="0.695" diaginertia="0.0005824340122 0.0005502833119 0.0004473026759" />
+        <joint class="hip_joint" name="FL_hip_joint" pos="0 0 0" axis="1 0 0" range="-0.785 0.785" actuatorfrcrange="-60 60" />
+        <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.79216 0.81961 0.93333 1" mesh="FL_hip" />
+        <body name="FL_thigh" pos="0 0.1054 0">
+          <inertial pos="-0.0060186 -0.024079 -0.0374" quat="0.9879972729 0.1293453033 0.06166515083 0.05769393771" mass="1.3525" diaginertia="0.006644887009 0.006172919626 0.001311814964" />
+          <joint class="thigh_joint" name="FL_thigh_joint" pos="0 0 0" axis="0 1 0" range="-2 3.492" actuatorfrcrange="-60 60" />
+          <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.79216 0.81961 0.93333 1" mesh="FL_thigh" />
+          <geom size="0.04 0.05" pos="0 -0.03 0" quat="0.707035 0.707179 0 0" type="cylinder" rgba="0.79216 0.81961 0.93333 1" group="3" />
+          <geom size="0.0225 0.015 0.07" pos="-0.02 0 -0.09" quat="0.99875 0 0.0499792 0" type="box" rgba="0.79216 0.81961 0.93333 1" group="3" />
+          <!-- <geom size="0.005 0.0175 0.02" pos="-0.02 0 -0.21" quat="0.926798 0 -0.375559 0" type="box" rgba="0.79216 0.81961 0.93333 1" group="3" /> -->
+          <body name="FL_calf" pos="0 0 -0.212">
+            <inertial pos="0.0078616 -7.7635e-08 -0.085034" quat="0.04126961872 -0.7059014227 0.7059014227 -0.04126961872" mass="0.288" diaginertia="0.0014701091 0.001453487161 4.570991905e-05" />
+            <joint class="calf_joint" name="FL_calf_joint" pos="0 0 0" axis="0 1 0" range="-2.7677 -0.8133" actuatorfrcrange="-90 90" />
+            <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.79216 0.81961 0.93333 1" mesh="FL_calf" />
+            <geom size="0.013 0.025" pos="0.011 0 -0.08" quat="0.989864 0 -0.142018 0" type="cylinder" rgba="0.79216 0.81961 0.93333 1" group="3" />
+            <geom size="0.012 0.03" pos="0.0215 0 -0.13" quat="0.99875 0 -0.0499792 0" type="cylinder" rgba="0.79216 0.81961 0.93333 1" group="3" />
+            <geom size="0.012 0.0275" pos="0.02 0 -0.185" quat="0.997189 0 0.0749297 0" type="cylinder" rgba="0.79216 0.81961 0.93333 1" group="3" />
+            <geom size="0.019" pos="-0.005 0 -0.016" rgba="0.79216 0.81961 0.93333 1"/>
+            <body name="FL_foot" pos="0 0 -0.21344">
+              <inertial pos="0 0 0" quat="1 0 0 0" mass="0.045" diaginertia="1e-05 1e-05 1e-05" />
+              <geom quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.69804 0.69804 0.69804 1" mesh="FL_foot" />
+              <geom size="0.028" rgba="0.69804 0.69804 0.69804 1" group="3" class="foot"/>
+            </body>
+          </body>
+        </body>
+      </body>
+      <body name="FR_hip" pos="0.2119 -0.06 0">
+        <inertial pos="-0.0046547 0.0088505 3.4234e-05" quat="0.4256227166 -0.4404258849 -0.5548251872 0.5630624785" mass="0.695" diaginertia="0.0005824340122 0.0005502833119 0.0004473026759" />
+        <joint class="hip_joint" name="FR_hip_joint" pos="0 0 0" axis="1 0 0" range="-0.785 0.785" actuatorfrcrange="-60 60" />
+        <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.79216 0.81961 0.93333 1" mesh="FR_hip" />
+        <body name="FR_thigh" pos="0 -0.1054 0">
+          <inertial pos="-0.0060187 0.02408 -0.037399" quat="0.05770001668 0.06166325103 0.1293498588 0.9879964401" mass="1.3525" diaginertia="0.006644995074 0.006173175177 0.001311775949" />
+          <joint class="thigh_joint" name="FR_thigh_joint" pos="0 0 0" axis="0 1 0" range="-2 3.492" actuatorfrcrange="-60 60" />
+          <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.79216 0.81961 0.93333 1" mesh="FR_thigh" />
+          <geom size="0.04 0.05" pos="0 0.03 0" quat="0.707035 0.707179 0 0" type="cylinder" rgba="0.79216 0.81961 0.93333 1" group="3" />
+          <geom size="0.0225 0.015 0.07" pos="-0.02 0 -0.09" quat="0.99875 0 0.0499792 0" type="box" rgba="0.79216 0.81961 0.93333 1" group="3" />
+          <!-- <geom size="0.005 0.0175 0.02" pos="-0.02 0 -0.21" quat="0.926798 0 -0.375559 0" type="box" rgba="0.79216 0.81961 0.93333 1" group="3" /> -->
+          <body name="FR_calf" pos="0 0 -0.212">
+            <inertial pos="0.0078616 -8.926e-08 -0.085034" quat="0.04126961872 -0.7059014227 0.7059014227 -0.04126961872" mass="0.288" diaginertia="0.0014701091 0.001453487161 4.570991905e-05" />
+            <joint class="calf_joint" name="FR_calf_joint" pos="0 0 0" axis="0 1 0" range="-2.7677 -0.8133" actuatorfrcrange="-90 90" />
+            <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.79216 0.81961 0.93333 1" mesh="FR_calf" />
+            <geom size="0.013 0.025" pos="0.011 0 -0.08" quat="0.989864 0 -0.142018 0" type="cylinder" rgba="0.79216 0.81961 0.93333 1" group="3" />
+            <geom size="0.012 0.03" pos="0.0215 0 -0.13" quat="0.99875 0 -0.0499792 0" type="cylinder" rgba="0.79216 0.81961 0.93333 1" group="3" />
+            <geom size="0.012 0.0275" pos="0.02 0 -0.185" quat="0.997189 0 0.0749297 0" type="cylinder" rgba="0.79216 0.81961 0.93333 1" group="3" />
+            <geom size="0.019" pos="-0.005 0 -0.016" rgba="0.79216 0.81961 0.93333 1"/>
+            <body name="FR_foot" pos="0 0 -0.21344">
+              <inertial pos="0 0 0" quat="1 0 0 0" mass="0.045" diaginertia="1e-05 1e-05 1e-05" />
+              <geom quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.79216 0.81961 0.93333 1" mesh="FR_foot" />
+              <geom size="0.028" rgba="0.79216 0.81961 0.93333 1" group="3" class="foot"/>
+            </body>
+          </body>
+        </body>
+      </body>
+      <body name="RL_hip" pos="-0.2119 0.06 0">
+        <inertial pos="0.0046637 -0.0088505 -3.8901e-05" quat="0.4261506512 -0.4391275711 -0.5557899105 0.5627256651" mass="0.695" diaginertia="0.0005824703429 0.0005502276697 0.0004472019874" />
+        <joint class="hip_joint" name="RL_hip_joint" pos="0 0 0" axis="1 0 0" range="-0.785 0.785" actuatorfrcrange="-60 60" />
+        <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.79216 0.81961 0.93333 1" mesh="RL_hip" />
+        <body name="RL_thigh" pos="0 0.1054 0">
+          <inertial pos="-0.0068766 -0.022228 -0.039019" quat="0.9904429388 0.1189473695 0.06125489995 0.03349843942" mass="1.3525" diaginertia="0.006729857772 0.006280898751 0.001286466876" />
+          <joint class="thigh_joint" name="RL_thigh_joint" pos="0 0 0" axis="0 1 0" range="-1.3 4.19" actuatorfrcrange="-60 60" />
+          <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.79216 0.81961 0.93333 1" mesh="RL_thigh" />
+          <geom size="0.04 0.05" pos="0 -0.03 0" quat="0.707035 0.707179 0 0" type="cylinder" rgba="0.79216 0.81961 0.93333 1" group="3" />
+          <geom size="0.0225 0.015 0.07" pos="-0.02 0 -0.09" quat="0.99875 0 0.0499792 0" type="box" rgba="0.79216 0.81961 0.93333 1" group="3" />
+          <!-- <geom size="0.005 0.0175 0.02" pos="-0.02 0 -0.21" quat="0.926798 0 -0.375559 0" type="box" rgba="0.79216 0.81961 0.93333 1" group="3" /> -->
+          <body name="RL_calf" pos="0 0 -0.212">
+            <inertial pos="0.0078616 -7.7491e-08 -0.085034" quat="0.04126961872 -0.7059014227 0.7059014227 -0.04126961872" mass="0.288" diaginertia="0.0014701091 0.001453487161 4.570991905e-05" />
+            <joint class="calf_joint" name="RL_calf_joint" pos="0 0 0" axis="0 1 0" range="-2.7677 -0.8133" actuatorfrcrange="-90 90" />
+            <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.79216 0.81961 0.93333 1" mesh="RL_calf" />
+            <geom size="0.013 0.025" pos="0.011 0 -0.08" quat="0.989864 0 -0.142018 0" type="cylinder" rgba="0.79216 0.81961 0.93333 1" group="3" />
+            <geom size="0.012 0.03" pos="0.0215 0 -0.13" quat="0.99875 0 -0.0499792 0" type="cylinder" rgba="0.79216 0.81961 0.93333 1" group="3" />
+            <geom size="0.012 0.0275" pos="0.02 0 -0.185" quat="0.997189 0 0.0749297 0" type="cylinder" rgba="0.79216 0.81961 0.93333 1" group="3" />
+            <geom size="0.019" pos="-0.005 0 -0.016" rgba="0.79216 0.81961 0.93333 1"/>
+            <body name="RL_foot" pos="0 0 -0.21344">
+              <inertial pos="0 0 0" quat="1 0 0 0" mass="0.045" diaginertia="1e-05 1e-05 1e-05" />
+              <geom quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.69804 0.69804 0.69804 1" mesh="RL_foot" />
+              <geom size="0.028" rgba="0.69804 0.69804 0.69804 1" group="3" class="foot"/>
+            </body>
+          </body>
+        </body>
+      </body>
+      <body name="RR_hip" pos="-0.2119 -0.06 0">
+        <inertial pos="0.0046637 0.0088505 -3.89e-05" quat="0.5627256651 -0.5557899105 -0.4391275711 0.4261506512" mass="0.695" diaginertia="0.0005824703429 0.0005502276697 0.0004472019874" />
+        <joint class="hip_joint" name="RR_hip_joint" pos="0 0 0" axis="1 0 0" range="-0.785 0.785" actuatorfrcrange="-60 60" />
+        <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.79216 0.81961 0.93333 1" mesh="RR_hip" />
+        <body name="RR_thigh" pos="0 -0.1054 0">
+          <inertial pos="-0.0068763 0.022228 -0.039019" quat="0.0335017071 0.06125335055 0.1189451267 0.9904431935" mass="1.3525" diaginertia="0.006729964582 0.006281000733 0.001286474485" />
+          <joint class="thigh_joint" name="RR_thigh_joint" pos="0 0 0" axis="0 1 0" range="-1.3 4.19" actuatorfrcrange="-60 60" />
+          <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.79216 0.81961 0.93333 1" mesh="RR_thigh" />
+          <geom size="0.04 0.05" pos="0 0.03 0" quat="0.707035 0.707179 0 0" type="cylinder" rgba="0.79216 0.81961 0.93333 1" group="3" />
+          <geom size="0.0225 0.015 0.07" pos="-0.02 0 -0.09" quat="0.99875 0 0.0499792 0" type="box" rgba="0.79216 0.81961 0.93333 1" group="3" />
+          <!-- <geom size="0.005 0.0175 0.02" pos="-0.02 0 -0.21" quat="0.926798 0 -0.375559 0" type="box" rgba="0.79216 0.81961 0.93333 1" group="3" /> -->
+          <body name="RR_calf" pos="0 0 -0.212">
+            <inertial pos="0.0078616 -8.6653e-08 -0.085034" quat="0.04126961872 -0.7059014227 0.7059014227 -0.04126961872" mass="0.288" diaginertia="0.0014701091 0.001453487161 4.570991905e-05" />
+            <joint class="calf_joint" name="RR_calf_joint" pos="0 0 0" axis="0 1 0" range="-2.7677 -0.8133" actuatorfrcrange="-90 90" />
+            <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.79216 0.81961 0.93333 1" mesh="RR_calf" />
+            <geom size="0.013 0.025" pos="0.011 0 -0.08" quat="0.989864 0 -0.142018 0" type="cylinder" rgba="0.79216 0.81961 0.93333 1" group="3" />
+            <geom size="0.012 0.03" pos="0.0215 0 -0.13" quat="0.99875 0 -0.0499792 0" type="cylinder" rgba="0.79216 0.81961 0.93333 1" group="3" />
+            <geom size="0.012 0.0275" pos="0.02 0 -0.185" quat="0.997189 0 0.0749297 0" type="cylinder" rgba="0.79216 0.81961 0.93333 1" group="3" />
+            <geom size="0.019" pos="-0.005 0 -0.016" rgba="0.79216 0.81961 0.93333 1"/>
+            <body name="RR_foot" pos="0 0 -0.21344">
+              <inertial pos="0 0 0" quat="1 0 0 0" mass="0.045" diaginertia="1e-05 1e-05 1e-05" />
+              <geom quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.79216 0.81961 0.93333 1" mesh="RR_foot" />
+              <geom size="0.028" rgba="0.79216 0.81961 0.93333 1" group="3" class="foot"/>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+  <actuator>
+    <motor ctrlrange="-60 60" name="FR_hip" joint="FR_hip_joint" />
+    <motor ctrlrange="-60 60" name="FR_thigh" joint="FR_thigh_joint" />
+    <motor ctrlrange="-90 90" name="FR_calf" joint="FR_calf_joint" />
+    <motor ctrlrange="-60 60" name="FL_hip" joint="FL_hip_joint" />
+    <motor ctrlrange="-60 60" name="FL_thigh" joint="FL_thigh_joint" />
+    <motor ctrlrange="-90 90" name="FL_calf" joint="FL_calf_joint" />
+    <motor ctrlrange="-60 60" name="RR_hip" joint="RR_hip_joint" />
+    <motor ctrlrange="-60 60" name="RR_thigh" joint="RR_thigh_joint" />
+    <motor ctrlrange="-90 90" name="RR_calf" joint="RR_calf_joint" />
+    <motor ctrlrange="-60 60" name="RL_hip" joint="RL_hip_joint" />
+    <motor ctrlrange="-60 60" name="RL_thigh" joint="RL_thigh_joint" />
+    <motor ctrlrange="-90 90" name="RL_calf" joint="RL_calf_joint" />
+  </actuator>
+
+  <sensor>
+    <jointpos name="FR_hip_pos" joint="FR_hip_joint" />
+    <jointpos name="FR_thigh_pos" joint="FR_thigh_joint" />
+    <jointpos name="FR_calf_pos" joint="FR_calf_joint" />
+    <jointpos name="FL_hip_pos" joint="FL_hip_joint" />
+    <jointpos name="FL_thigh_pos" joint="FL_thigh_joint" />
+    <jointpos name="FL_calf_pos" joint="FL_calf_joint" />
+    <jointpos name="RR_hip_pos" joint="RR_hip_joint" />
+    <jointpos name="RR_thigh_pos" joint="RR_thigh_joint" />
+    <jointpos name="RR_calf_pos" joint="RR_calf_joint" />
+    <jointpos name="RL_hip_pos" joint="RL_hip_joint" />
+    <jointpos name="RL_thigh_pos" joint="RL_thigh_joint" />
+    <jointpos name="RL_calf_pos" joint="RL_calf_joint" />
+
+    <jointvel name="FR_hip_vel" joint="FR_hip_joint" />
+    <jointvel name="FR_thigh_vel" joint="FR_thigh_joint" />
+    <jointvel name="FR_calf_vel" joint="FR_calf_joint" />
+    <jointvel name="FL_hip_vel" joint="FL_hip_joint" />
+    <jointvel name="FL_thigh_vel" joint="FL_thigh_joint" />
+    <jointvel name="FL_calf_vel" joint="FL_calf_joint" />
+    <jointvel name="RR_hip_vel" joint="RR_hip_joint" />
+    <jointvel name="RR_thigh_vel" joint="RR_thigh_joint" />
+    <jointvel name="RR_calf_vel" joint="RR_calf_joint" />
+    <jointvel name="RL_hip_vel" joint="RL_hip_joint" />
+    <jointvel name="RL_thigh_vel" joint="RL_thigh_joint" />
+    <jointvel name="RL_calf_vel" joint="RL_calf_joint" />
+
+    <jointactuatorfrc name="FR_hip_torque" joint="FR_hip_joint" />
+    <jointactuatorfrc name="FR_thigh_torque" joint="FR_thigh_joint"/>
+    <jointactuatorfrc name="FR_calf_torque" joint="FR_calf_joint"/>
+    <jointactuatorfrc name="FL_hip_torque" joint="FL_hip_joint"/>
+    <jointactuatorfrc name="FL_thigh_torque" joint="FL_thigh_joint"/>
+    <jointactuatorfrc name="FL_calf_torque" joint="FL_calf_joint"/>
+    <jointactuatorfrc name="RR_hip_torque" joint="RR_hip_joint"/>
+    <jointactuatorfrc name="RR_thigh_torque" joint="RR_thigh_joint"/>
+    <jointactuatorfrc name="RR_calf_torque" joint="RR_calf_joint"/>
+    <jointactuatorfrc name="RL_hip_torque" joint="RL_hip_joint"/>
+    <jointactuatorfrc name="RL_thigh_torque" joint="RL_thigh_joint"/>
+    <jointactuatorfrc name="RL_calf_torque" joint="RL_calf_joint"/>
+
+    <framequat name="imu_quat" objtype="site" objname="imu"/>
+    <gyro name="imu_gyro" site="imu"/>
+    <accelerometer name="imu_acc" site="imu"/>
+    
+    <framepos name="frame_pos" objtype="site" objname="imu" />
+    <framelinvel name="frame_vel" objtype="site" objname="imu" />
+  </sensor>
+
+  <statistic center="13.00 -1.00 0.8" extent="18.0" />
+  <visual>
+    <global offwidth="1920" offheight="1080" azimuth="-135" elevation="-28" />
+    <headlight diffuse="0.72 0.72 0.70" ambient="0.38 0.38 0.40" specular="0.1 0.1 0.1" />
+    <rgba haze="0.75 0.84 0.92 1" />
+  </visual>
+</mujoco>

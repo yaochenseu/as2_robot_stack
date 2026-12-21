@@ -1,0 +1,533 @@
+<mujoco model="as2_piperx_floor1_slam">
+  <compiler angle="radian" autolimits="true" />
+  <option timestep="0.002" integrator="implicitfast" cone="elliptic" iterations="60" />
+
+  <statistic center="-2.15 1.55 0.8" extent="10.0" />
+  <visual>
+    <headlight diffuse="0.52 0.52 0.52" ambient="0.34 0.34 0.36" specular="0.15 0.15 0.15" />
+    <global offwidth="1280" offheight="960" azimuth="-135" elevation="-28" />
+    <map znear="0.002" zfar="12.0" />
+    <quality shadowsize="2048" />
+  </visual>
+
+  <asset>
+    <texture type="skybox" builtin="gradient" rgb1="0.82 0.88 0.95" rgb2="0.94 0.95 0.97" width="256" height="256" />
+    <texture name="floor_grid_tex" type="2d" builtin="checker" mark="edge"
+             rgb1="0.82 0.81 0.78" rgb2="0.77 0.76 0.73" markrgb="0.68 0.68 0.66" width="512" height="512" />
+    <material name="floor_mat" texture="floor_grid_tex" texuniform="true" texrepeat="1 1" reflectance="0.04" />
+    <material name="wall_mat" rgba="0.89 0.89 0.86 1" specular="0.1" />
+
+    <!-- Unitree As2 meshes -->
+    <mesh name="as2_base_link" content_type="model/stl" file="../assets/robot-meshes/as2/base_link.STL" />
+    <mesh name="as2_FL_hip" content_type="model/stl" file="../assets/robot-meshes/as2/FL_hip.STL" />
+    <mesh name="as2_FL_thigh" content_type="model/stl" file="../assets/robot-meshes/as2/FL_thigh.STL" />
+    <mesh name="as2_FL_calf" content_type="model/stl" file="../assets/robot-meshes/as2/FL_calf.STL" />
+    <mesh name="as2_FL_foot" content_type="model/stl" file="../assets/robot-meshes/as2/FL_foot.STL" />
+    <mesh name="as2_FR_hip" content_type="model/stl" file="../assets/robot-meshes/as2/FR_hip.STL" />
+    <mesh name="as2_FR_thigh" content_type="model/stl" file="../assets/robot-meshes/as2/FR_thigh.STL" />
+    <mesh name="as2_FR_calf" content_type="model/stl" file="../assets/robot-meshes/as2/FR_calf.STL" />
+    <mesh name="as2_FR_foot" content_type="model/stl" file="../assets/robot-meshes/as2/FR_foot.STL" />
+    <mesh name="as2_RL_hip" content_type="model/stl" file="../assets/robot-meshes/as2/RL_hip.STL" />
+    <mesh name="as2_RL_thigh" content_type="model/stl" file="../assets/robot-meshes/as2/RL_thigh.STL" />
+    <mesh name="as2_RL_calf" content_type="model/stl" file="../assets/robot-meshes/as2/RL_calf.STL" />
+    <mesh name="as2_RL_foot" content_type="model/stl" file="../assets/robot-meshes/as2/RL_foot.STL" />
+    <mesh name="as2_RR_hip" content_type="model/stl" file="../assets/robot-meshes/as2/RR_hip.STL" />
+    <mesh name="as2_RR_thigh" content_type="model/stl" file="../assets/robot-meshes/as2/RR_thigh.STL" />
+    <mesh name="as2_RR_calf" content_type="model/stl" file="../assets/robot-meshes/as2/RR_calf.STL" />
+    <mesh name="as2_RR_foot" content_type="model/stl" file="../assets/robot-meshes/as2/RR_foot.STL" />
+
+    <!-- AgileX PiPER X + AGX Gripper meshes -->
+    <mesh name="piperx_base_link" file="../assets/robot-meshes/piper_x/base_link.stl" />
+    <mesh name="piperx_link1" file="../assets/robot-meshes/piper_x/link1.stl" />
+    <mesh name="piperx_link2" file="../assets/robot-meshes/piper_x/link2.stl" />
+    <mesh name="piperx_link3" file="../assets/robot-meshes/piper_x/link3.stl" />
+    <mesh name="piperx_link4" file="../assets/robot-meshes/piper_x/link4.stl" />
+    <mesh name="piperx_link5" file="../assets/robot-meshes/piper_x/link5.stl" />
+    <mesh name="piperx_link6" file="../assets/robot-meshes/piper_x/link6.stl" />
+    <mesh name="piperx_flange_link" file="../assets/robot-meshes/piper_x/flange.stl" />
+    <mesh name="piperx_gripper_base" file="../assets/robot-meshes/agx_gripper/gripper_base.stl" />
+    <mesh name="piperx_gripper_link1" file="../assets/robot-meshes/agx_gripper/gripper_link1.stl" />
+    <mesh name="piperx_gripper_link2" file="../assets/robot-meshes/agx_gripper/gripper_link2.stl" />
+
+    <!-- YCB tabletop objects -->
+    <texture name="banana_tex" type="2d" file="../assets/ycb/banana/texture.png" />
+    <material name="banana_mat" texture="banana_tex" specular="0.15" shininess="0.2" />
+    <mesh name="banana_visual" file="../assets/ycb/banana/visual.obj" />
+    <mesh name="banana_collision_00" file="../assets/ycb/banana/collision_00.obj" />
+    <mesh name="banana_collision_01" file="../assets/ycb/banana/collision_01.obj" />
+    <mesh name="banana_collision_02" file="../assets/ycb/banana/collision_02.obj" />
+    <mesh name="banana_collision_03" file="../assets/ycb/banana/collision_03.obj" />
+    <mesh name="banana_collision_04" file="../assets/ycb/banana/collision_04.obj" />
+    <mesh name="banana_collision_05" file="../assets/ycb/banana/collision_05.obj" />
+    <texture name="tomato_soup_can_tex" type="2d" file="../assets/ycb/tomato_soup_can/texture.png" />
+    <material name="tomato_soup_can_mat" texture="tomato_soup_can_tex" specular="0.3" shininess="0.4" />
+    <mesh name="tomato_soup_can_visual" file="../assets/ycb/tomato_soup_can/visual.obj" />
+    <mesh name="tomato_soup_can_collision_00" file="../assets/ycb/tomato_soup_can/collision_00.obj" />
+  </asset>
+
+  <worldbody>
+    <light name="sun_key" pos="-1.0 -12.0 12" dir="0.15 0.1 -1" diffuse="0.72 0.72 0.70" castshadow="true" />
+    <light name="fill_light" pos="-2.1 1.6 6" dir="0 0 -1" diffuse="0.40 0.40 0.42" castshadow="false" />
+    <geom name="ground_plane" type="box" pos="-1.00 -12.00 -0.05" size="14.50 24.00 0.05"
+          material="floor_mat" contype="7" conaffinity="7" condim="4" friction="0.9 0.02 0.002" group="0" />
+
+    <!-- Bird's-eye overview camera centered on main operational zone -->
+    <camera name="overview_cam" pos="-2.15 -4.95 11.5" xyaxes="1 0 0 0 0.86 0.51" fovy="52" />
+
+    <include file="robot_as2_piperx.xml" />
+
+    <!-- Real SLAM-derived walls -->
+    <geom name="slam_wall_000" type="box" pos="3.750 -31.625 1.25" size="0.500 0.125 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_001" type="box" pos="6.625 -31.375 1.25" size="0.125 0.125 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_002" type="box" pos="4.375 -31.375 1.25" size="0.375 0.125 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_003" type="box" pos="5.500 -31.375 1.25" size="0.250 0.125 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_004" type="box" pos="6.375 -31.125 1.25" size="2.125 0.125 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_005" type="box" pos="5.875 -30.875 1.25" size="0.875 0.125 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_006" type="box" pos="8.000 -30.875 1.25" size="1.000 0.125 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_007" type="box" pos="-6.375 -30.875 1.25" size="0.375 0.125 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_008" type="box" pos="5.250 -30.625 1.25" size="0.250 0.125 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_009" type="box" pos="7.500 -30.625 1.25" size="0.250 0.125 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_010" type="box" pos="8.875 -30.625 1.25" size="0.625 0.125 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_011" type="box" pos="-6.000 -30.625 1.25" size="1.000 0.125 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_012" type="box" pos="-4.375 -30.625 1.25" size="0.125 0.125 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_013" type="box" pos="9.250 -30.375 1.25" size="0.250 0.125 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_014" type="box" pos="5.375 -30.375 1.25" size="0.125 0.125 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_015" type="box" pos="-4.500 -30.375 1.25" size="1.000 0.125 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_016" type="box" pos="-4.625 -30.125 1.25" size="0.375 0.125 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_017" type="box" pos="-3.125 -30.125 1.25" size="0.875 0.125 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_018" type="box" pos="-6.750 -30.125 1.25" size="0.250 0.375 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_019" type="box" pos="-2.750 -29.875 1.25" size="0.500 0.125 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_020" type="box" pos="7.375 -30.000 1.25" size="0.125 0.500 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_021" type="box" pos="5.250 -29.875 1.25" size="0.250 0.375 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_022" type="box" pos="-6.875 -29.625 1.25" size="0.125 0.125 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_023" type="box" pos="-2.625 -29.500 1.25" size="0.125 0.250 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_024" type="box" pos="-7.500 -29.375 1.25" size="0.750 0.125 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_025" type="box" pos="7.250 -29.250 1.25" size="0.250 0.250 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_026" type="box" pos="-8.125 -29.125 1.25" size="0.125 0.125 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_027" type="box" pos="-7.125 -29.125 1.25" size="0.375 0.125 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_028" type="box" pos="-2.750 -29.000 1.25" size="0.250 0.250 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_029" type="box" pos="5.125 -28.875 1.25" size="0.125 0.625 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_030" type="box" pos="7.125 -28.500 1.25" size="0.125 0.500 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_031" type="box" pos="-8.250 -28.500 1.25" size="0.250 0.500 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_032" type="box" pos="-2.875 -28.250 1.25" size="0.125 0.500 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_033" type="box" pos="5.000 -28.000 1.25" size="0.250 0.250 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_034" type="box" pos="-8.375 -27.875 1.25" size="0.125 0.125 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_035" type="box" pos="-8.625 -27.625 1.25" size="0.375 0.125 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_036" type="box" pos="-7.250 -27.625 1.25" size="0.500 0.125 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_037" type="box" pos="7.000 -27.625 1.25" size="0.250 0.375 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_038" type="box" pos="-6.750 -27.375 1.25" size="0.250 0.125 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_039" type="box" pos="-8.500 -27.375 1.25" size="0.250 0.125 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_040" type="box" pos="-3.000 -27.375 1.25" size="0.250 0.375 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_041" type="box" pos="-7.250 -27.125 1.25" size="0.500 0.125 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_042" type="box" pos="4.875 -27.250 1.25" size="0.125 0.500 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_043" type="box" pos="7.125 -27.000 1.25" size="0.375 0.250 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_044" type="box" pos="-7.125 -26.875 1.25" size="0.625 0.125 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_045" type="box" pos="-3.125 -26.750 1.25" size="0.125 0.250 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_046" type="box" pos="4.750 -26.625 1.25" size="0.250 0.125 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_047" type="box" pos="-2.125 -26.625 1.25" size="0.625 0.125 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_048" type="box" pos="-8.625 -26.750 1.25" size="0.375 0.500 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_049" type="box" pos="-1.500 -26.375 1.25" size="2.000 0.125 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_050" type="box" pos="-2.875 -26.125 1.25" size="0.625 0.125 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_051" type="box" pos="-4.125 -26.125 1.25" size="0.375 0.125 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_052" type="box" pos="0.250 -26.125 1.25" size="2.000 0.125 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_053" type="box" pos="7.250 -26.250 1.25" size="0.250 0.500 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_054" type="box" pos="4.625 -26.125 1.25" size="0.375 0.375 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_055" type="box" pos="-4.000 -25.875 1.25" size="1.500 0.125 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_056" type="box" pos="2.375 -25.875 1.25" size="1.625 0.125 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_057" type="box" pos="-1.000 -25.750 1.25" size="0.750 0.250 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_058" type="box" pos="4.750 -25.625 1.25" size="0.250 0.125 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_059" type="box" pos="7.000 -25.625 1.25" size="0.500 0.125 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_060" type="box" pos="-5.500 -25.625 1.25" size="0.500 0.125 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_061" type="box" pos="3.375 -25.625 1.25" size="0.875 0.125 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_062" type="box" pos="-2.500 -25.625 1.25" size="0.250 0.125 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_063" type="box" pos="-8.750 -25.750 1.25" size="0.250 0.500 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_064" type="box" pos="6.875 -25.375 1.25" size="0.375 0.125 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_065" type="box" pos="-0.750 -25.375 1.25" size="0.250 0.125 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_066" type="box" pos="-5.875 -25.375 1.25" size="0.375 0.125 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_067" type="box" pos="-1.875 -25.375 1.25" size="0.625 0.125 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_068" type="box" pos="4.250 -25.250 1.25" size="0.500 0.250 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_069" type="box" pos="-1.625 -25.125 1.25" size="0.375 0.125 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_070" type="box" pos="-6.125 -25.125 1.25" size="0.375 0.125 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_071" type="box" pos="6.625 -25.000 1.25" size="0.125 0.250 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_072" type="box" pos="4.625 -24.875 1.25" size="0.125 0.125 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_073" type="box" pos="-9.000 -24.875 1.25" size="0.250 0.125 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_074" type="box" pos="-1.500 -24.875 1.25" size="0.250 0.125 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_075" type="box" pos="-6.500 -24.750 1.25" size="0.250 0.250 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_076" type="box" pos="-1.250 -24.625 1.25" size="0.250 0.125 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_077" type="box" pos="-9.000 -24.625 1.25" size="0.500 0.125 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_078" type="box" pos="-9.000 -24.250 1.25" size="0.250 0.250 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_079" type="box" pos="-6.625 -24.125 1.25" size="0.375 0.375 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_080" type="box" pos="6.500 -24.125 1.25" size="0.250 0.625 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_081" type="box" pos="-9.125 -23.750 1.25" size="0.375 0.250 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_082" type="box" pos="-6.500 -23.625 1.25" size="0.250 0.125 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_083" type="box" pos="-9.000 -23.375 1.25" size="0.250 0.125 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_084" type="box" pos="6.375 -23.250 1.25" size="0.125 0.250 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_085" type="box" pos="-9.250 -23.125 1.25" size="0.250 0.125 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_086" type="box" pos="-9.125 -22.875 1.25" size="0.375 0.125 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_087" type="box" pos="-9.250 -22.625 1.25" size="0.250 0.125 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_088" type="box" pos="-0.125 -22.375 1.25" size="0.375 0.125 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_089" type="box" pos="-9.125 -22.375 1.25" size="0.375 0.125 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_090" type="box" pos="-10.750 -22.375 1.25" size="0.500 0.125 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_091" type="box" pos="6.250 -22.500 1.25" size="0.250 0.500 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_092" type="box" pos="-9.250 -22.125 1.25" size="0.250 0.125 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_093" type="box" pos="0.000 -22.125 1.25" size="0.250 0.125 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_094" type="box" pos="-8.000 -22.000 1.25" size="0.500 0.250 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_095" type="box" pos="0.250 -21.875 1.25" size="0.250 0.125 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_096" type="box" pos="-9.500 -21.875 1.25" size="0.500 0.125 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_097" type="box" pos="-10.375 -21.875 1.25" size="0.125 0.375 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_098" type="box" pos="6.125 -21.750 1.25" size="0.125 0.250 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_099" type="box" pos="-9.375 -21.625 1.25" size="0.375 0.125 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_100" type="box" pos="-7.750 -21.625 1.25" size="0.250 0.125 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_101" type="box" pos="0.375 -21.500 1.25" size="0.125 0.250 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_102" type="box" pos="-7.875 -21.375 1.25" size="0.375 0.125 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_103" type="box" pos="-9.250 -21.375 1.25" size="0.250 0.125 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_104" type="box" pos="-3.625 -21.375 1.25" size="0.625 0.125 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_105" type="box" pos="-3.250 -21.125 1.25" size="0.250 0.125 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_106" type="box" pos="-9.375 -21.000 1.25" size="0.125 0.250 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_107" type="box" pos="-3.125 -20.875 1.25" size="0.375 0.125 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_108" type="box" pos="-2.250 -20.875 1.25" size="0.250 0.125 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_109" type="box" pos="-1.875 -20.625 1.25" size="1.625 0.125 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_110" type="box" pos="6.000 -20.875 1.25" size="0.250 0.625 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_111" type="box" pos="-0.375 -20.375 1.25" size="0.875 0.125 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_112" type="box" pos="-2.500 -20.375 1.25" size="0.250 0.125 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_113" type="box" pos="-4.000 -20.625 1.25" size="0.250 0.625 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_114" type="box" pos="-9.500 -20.375 1.25" size="0.250 0.375 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_115" type="box" pos="-0.125 -20.125 1.25" size="0.375 0.125 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_116" type="box" pos="5.875 -20.000 1.25" size="0.125 0.250 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_117" type="box" pos="-9.000 -19.875 1.25" size="0.750 0.125 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_118" type="box" pos="-4.125 -19.750 1.25" size="0.125 0.250 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_119" type="box" pos="5.750 -19.625 1.25" size="0.250 0.125 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_120" type="box" pos="-8.750 -19.625 1.25" size="0.500 0.125 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_121" type="box" pos="5.875 -19.375 1.25" size="0.375 0.125 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_122" type="box" pos="-8.375 -19.250 1.25" size="0.125 0.250 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_123" type="box" pos="6.000 -19.125 1.25" size="0.500 0.125 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_124" type="box" pos="6.125 -18.875 1.25" size="0.375 0.125 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_125" type="box" pos="-4.250 -18.875 1.25" size="0.250 0.625 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_126" type="box" pos="-8.500 -18.625 1.25" size="0.250 0.375 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_127" type="box" pos="6.125 -18.375 1.25" size="0.125 0.375 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_128" type="box" pos="-7.625 -18.125 1.25" size="1.375 0.125 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_129" type="box" pos="1.125 -18.125 1.25" size="0.375 0.125 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_130" type="box" pos="-4.375 -18.125 1.25" size="0.125 0.125 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_131" type="box" pos="1.250 -17.875 1.25" size="0.250 0.125 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_132" type="box" pos="-5.500 -17.875 1.25" size="1.250 0.125 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_133" type="box" pos="-7.750 -17.875 1.25" size="0.750 0.125 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_134" type="box" pos="5.750 -17.750 1.25" size="0.500 0.250 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_135" type="box" pos="-5.750 -17.625 1.25" size="0.500 0.125 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_136" type="box" pos="-4.625 -17.625 1.25" size="0.375 0.125 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_137" type="box" pos="4.375 -17.625 1.25" size="0.125 0.375 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_138" type="box" pos="5.625 -17.375 1.25" size="0.375 0.125 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_139" type="box" pos="3.500 -17.625 1.25" size="0.250 0.625 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_140" type="box" pos="5.500 -17.125 1.25" size="0.250 0.125 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_141" type="box" pos="1.375 -16.875 1.25" size="0.125 0.125 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_142" type="box" pos="1.125 -16.625 1.25" size="0.375 0.125 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_143" type="box" pos="5.375 -16.625 1.25" size="0.125 0.375 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_144" type="box" pos="1.375 -16.125 1.25" size="0.125 0.125 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_145" type="box" pos="3.375 -16.250 1.25" size="0.125 0.750 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_146" type="box" pos="1.250 -15.750 1.25" size="0.250 0.250 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_147" type="box" pos="5.250 -15.750 1.25" size="0.250 0.500 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_148" type="box" pos="0.625 -14.875 1.25" size="0.125 0.125 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_149" type="box" pos="4.125 -14.625 1.25" size="0.125 0.125 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_150" type="box" pos="5.125 -14.750 1.25" size="0.125 0.500 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_151" type="box" pos="1.000 -14.500 1.25" size="0.500 0.250 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_152" type="box" pos="4.000 -14.375 1.25" size="0.250 0.125 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_153" type="box" pos="0.875 -14.000 1.25" size="0.625 0.250 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_154" type="box" pos="5.000 -14.000 1.25" size="0.250 0.250 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_155" type="box" pos="3.875 -13.875 1.25" size="0.125 0.375 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_156" type="box" pos="0.750 -13.625 1.25" size="0.750 0.125 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_157" type="box" pos="5.625 -13.625 1.25" size="0.875 0.125 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_158" type="box" pos="4.875 -13.375 1.25" size="0.125 0.125 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_159" type="box" pos="6.625 -13.375 1.25" size="1.125 0.125 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_160" type="box" pos="1.000 -13.250 1.25" size="0.500 0.250 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_161" type="box" pos="3.750 -13.250 1.25" size="0.250 0.250 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_162" type="box" pos="7.500 -13.125 1.25" size="0.250 0.125 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_163" type="box" pos="7.375 -12.875 1.25" size="0.125 0.125 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_164" type="box" pos="8.750 -12.875 1.25" size="0.750 0.125 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_165" type="box" pos="3.625 -12.750 1.25" size="0.375 0.250 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_166" type="box" pos="7.625 -12.625 1.25" size="0.375 0.125 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_167" type="box" pos="-0.125 -12.375 1.25" size="0.125 0.125 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_168" type="box" pos="3.625 -12.375 1.25" size="0.125 0.125 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_169" type="box" pos="-0.250 -12.125 1.25" size="0.250 0.125 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_170" type="box" pos="3.500 -11.875 1.25" size="0.250 0.375 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_171" type="box" pos="-0.125 -11.750 1.25" size="0.125 0.250 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_172" type="box" pos="7.375 -11.875 1.25" size="0.125 0.625 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_173" type="box" pos="-0.875 -11.625 1.25" size="0.125 0.625 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_174" type="box" pos="-0.250 -11.250 1.25" size="0.250 0.250 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_175" type="box" pos="4.625 -11.125 1.25" size="0.375 0.125 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_176" type="box" pos="3.375 -11.125 1.25" size="0.125 0.375 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_177" type="box" pos="7.250 -11.000 1.25" size="0.250 0.250 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_178" type="box" pos="-1.000 -10.875 1.25" size="0.250 0.125 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_179" type="box" pos="4.750 -10.875 1.25" size="0.500 0.125 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_180" type="box" pos="0.125 -10.750 1.25" size="0.125 0.250 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_181" type="box" pos="7.125 -10.625 1.25" size="0.125 0.125 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_182" type="box" pos="5.625 -10.625 1.25" size="0.625 0.125 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_183" type="box" pos="-0.625 -10.625 1.25" size="0.125 0.125 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_184" type="box" pos="4.500 -10.625 1.25" size="0.250 0.125 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_185" type="box" pos="6.500 -10.375 1.25" size="0.750 0.125 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_186" type="box" pos="0.000 -10.375 1.25" size="0.750 0.125 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_187" type="box" pos="3.375 -10.375 1.25" size="0.125 0.125 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_188" type="box" pos="8.500 -10.375 1.25" size="0.500 0.125 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_189" type="box" pos="9.125 -10.125 1.25" size="0.375 0.125 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_190" type="box" pos="1.000 -10.125 1.25" size="0.500 0.125 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_191" type="box" pos="-1.125 -10.250 1.25" size="0.125 0.500 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_192" type="box" pos="4.375 -10.125 1.25" size="0.125 0.375 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_193" type="box" pos="-1.250 -9.625 1.25" size="0.250 0.125 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_194" type="box" pos="4.500 -9.500 1.25" size="0.250 0.250 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_195" type="box" pos="1.250 -9.125 1.25" size="0.250 0.125 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_196" type="box" pos="4.375 -9.000 1.25" size="0.375 0.250 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_197" type="box" pos="-4.375 -9.125 1.25" size="0.125 0.625 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_198" type="box" pos="1.000 -8.750 1.25" size="0.250 0.250 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_199" type="box" pos="4.250 -8.625 1.25" size="0.250 0.125 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_200" type="box" pos="0.875 -8.375 1.25" size="0.125 0.125 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_201" type="box" pos="-4.500 -8.375 1.25" size="0.250 0.125 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_202" type="box" pos="-1.250 -8.250 1.25" size="0.250 0.250 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_203" type="box" pos="4.125 -8.250 1.25" size="0.125 0.250 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_204" type="box" pos="-4.375 -8.125 1.25" size="0.125 0.125 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_205" type="box" pos="0.500 -8.125 1.25" size="0.500 0.125 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_206" type="box" pos="-1.250 -7.875 1.25" size="0.500 0.125 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_207" type="box" pos="4.125 -7.875 1.25" size="0.375 0.125 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_208" type="box" pos="0.625 -7.875 1.25" size="0.625 0.125 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_209" type="box" pos="-1.000 -7.625 1.25" size="0.250 0.125 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_210" type="box" pos="4.000 -7.375 1.25" size="0.250 0.375 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_211" type="box" pos="0.875 -7.375 1.25" size="0.125 0.375 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_212" type="box" pos="-1.500 -6.625 1.25" size="0.250 0.125 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_213" type="box" pos="-4.375 -6.375 1.25" size="0.625 0.125 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_214" type="box" pos="0.750 -6.500 1.25" size="0.250 0.500 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_215" type="box" pos="3.875 -6.500 1.25" size="0.125 0.500 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_216" type="box" pos="-1.625 -6.250 1.25" size="0.125 0.250 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_217" type="box" pos="-4.500 -6.125 1.25" size="0.500 0.125 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_218" type="box" pos="-4.750 -5.875 1.25" size="0.250 0.125 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_219" type="box" pos="-1.500 -5.750 1.25" size="0.500 0.250 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_220" type="box" pos="0.500 -5.625 1.25" size="0.250 0.375 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_221" type="box" pos="3.750 -5.625 1.25" size="0.250 0.375 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_222" type="box" pos="-1.625 -5.375 1.25" size="0.125 0.125 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_223" type="box" pos="-5.875 -5.375 1.25" size="0.125 0.125 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_224" type="box" pos="-4.875 -5.375 1.25" size="0.125 0.375 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_225" type="box" pos="0.375 -5.125 1.25" size="0.375 0.125 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_226" type="box" pos="-6.000 -5.125 1.25" size="0.250 0.125 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_227" type="box" pos="0.375 -4.625 1.25" size="0.125 0.125 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_228" type="box" pos="3.625 -4.750 1.25" size="0.125 0.500 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_229" type="box" pos="0.500 -4.375 1.25" size="0.250 0.125 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_230" type="box" pos="-2.000 -4.500 1.25" size="0.250 0.500 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_231" type="box" pos="0.875 -4.125 1.25" size="0.625 0.125 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_232" type="box" pos="1.000 -3.875 1.25" size="0.500 0.125 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_233" type="box" pos="-2.125 -3.375 1.25" size="0.125 0.625 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_234" type="box" pos="-6.000 -2.875 1.25" size="0.500 0.125 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_235" type="box" pos="-3.750 -2.875 1.25" size="1.250 0.125 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_236" type="box" pos="1.375 -3.125 1.25" size="0.125 0.625 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_237" type="box" pos="-6.125 -2.625 1.25" size="0.375 0.125 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_238" type="box" pos="-2.375 -2.625 1.25" size="1.375 0.125 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_239" type="box" pos="-4.750 -2.625 1.25" size="0.250 0.125 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_240" type="box" pos="3.500 -3.250 1.25" size="0.250 1.000 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_241" type="box" pos="-1.000 -2.375 1.25" size="1.750 0.125 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_242" type="box" pos="-4.375 -2.375 1.25" size="0.375 0.125 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_243" type="box" pos="-6.375 -2.375 1.25" size="0.125 0.125 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_244" type="box" pos="1.250 -2.250 1.25" size="0.250 0.250 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_245" type="box" pos="-0.500 -2.125 1.25" size="1.250 0.125 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_246" type="box" pos="-6.250 -2.125 1.25" size="0.250 0.125 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_247" type="box" pos="-4.500 -2.000 1.25" size="0.500 0.250 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_248" type="box" pos="3.375 -2.000 1.25" size="0.125 0.250 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_249" type="box" pos="0.000 -1.875 1.25" size="1.500 0.125 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_250" type="box" pos="-6.375 -1.875 1.25" size="0.125 0.125 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_251" type="box" pos="-1.625 -1.625 1.25" size="0.125 0.125 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_252" type="box" pos="-4.875 -1.625 1.25" size="0.625 0.125 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_253" type="box" pos="0.625 -1.625 1.25" size="0.625 0.125 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_254" type="box" pos="-6.500 -1.625 1.25" size="0.250 0.125 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_255" type="box" pos="-2.375 -1.750 1.25" size="0.125 0.500 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_256" type="box" pos="-4.375 -1.375 1.25" size="0.375 0.125 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_257" type="box" pos="-3.375 -1.375 1.25" size="0.125 0.125 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_258" type="box" pos="-6.250 -1.375 1.25" size="0.500 0.125 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_259" type="box" pos="-6.125 -1.125 1.25" size="0.625 0.125 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_260" type="box" pos="-3.125 -1.125 1.25" size="0.375 0.125 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_261" type="box" pos="-4.250 -1.000 1.25" size="0.250 0.250 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_262" type="box" pos="-3.375 -0.875 1.25" size="0.375 0.125 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_263" type="box" pos="-6.375 -0.875 1.25" size="0.375 0.125 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_264" type="box" pos="-3.250 -0.625 1.25" size="0.500 0.125 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_265" type="box" pos="-6.125 -0.625 1.25" size="0.875 0.125 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_266" type="box" pos="-5.625 -0.375 1.25" size="0.625 0.125 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_267" type="box" pos="-3.125 -0.375 1.25" size="0.375 0.125 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_268" type="box" pos="-6.750 -0.250 1.25" size="0.250 0.250 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_269" type="box" pos="-5.750 -0.125 1.25" size="0.500 0.125 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_270" type="box" pos="-3.250 -0.125 1.25" size="0.250 0.125 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_271" type="box" pos="0.875 0.125 1.25" size="0.375 0.125 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_272" type="box" pos="-6.125 0.250 1.25" size="0.875 0.250 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_273" type="box" pos="0.750 0.375 1.25" size="0.250 0.125 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_274" type="box" pos="-4.500 0.375 1.25" size="0.250 0.125 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_275" type="box" pos="-1.375 0.375 1.25" size="0.125 0.125 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_276" type="box" pos="-6.750 1.125 1.25" size="0.250 0.625 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_277" type="box" pos="-6.625 1.875 1.25" size="0.625 0.125 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_278" type="box" pos="-6.375 2.125 1.25" size="0.875 0.125 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_279" type="box" pos="-5.750 2.375 1.25" size="0.250 0.125 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_280" type="box" pos="-7.000 2.375 1.25" size="0.500 0.125 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_281" type="box" pos="0.250 2.375 1.25" size="0.500 0.375 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_282" type="box" pos="-6.750 2.625 1.25" size="0.750 0.125 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_283" type="box" pos="-2.250 2.875 1.25" size="0.250 0.125 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_284" type="box" pos="0.375 3.000 1.25" size="0.375 0.250 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_285" type="box" pos="-6.625 3.125 1.25" size="0.625 0.375 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_286" type="box" pos="0.250 3.375 1.25" size="0.500 0.125 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_287" type="box" pos="-2.250 3.375 1.25" size="0.250 0.125 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_288" type="box" pos="-7.000 3.625 1.25" size="0.500 0.125 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_289" type="box" pos="-2.500 3.625 1.25" size="0.250 0.125 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_290" type="box" pos="-7.125 3.875 1.25" size="0.625 0.125 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_291" type="box" pos="0.250 3.875 1.25" size="0.250 0.375 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_292" type="box" pos="-7.500 4.125 1.25" size="0.500 0.125 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_293" type="box" pos="-4.250 4.250 1.25" size="0.250 0.250 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_294" type="box" pos="-7.125 4.375 1.25" size="0.375 0.125 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_295" type="box" pos="0.125 4.500 1.25" size="0.375 0.250 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_296" type="box" pos="-7.000 4.750 1.25" size="0.500 0.250 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_297" type="box" pos="-4.500 4.750 1.25" size="1.000 0.250 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_298" type="box" pos="0.000 5.000 1.25" size="0.250 0.250 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_299" type="box" pos="-5.000 5.125 1.25" size="2.000 0.125 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_300" type="box" pos="-4.625 5.375 1.25" size="1.875 0.125 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_301" type="box" pos="0.125 5.375 1.25" size="0.375 0.125 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_302" type="box" pos="-0.125 5.625 1.25" size="0.625 0.125 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_303" type="box" pos="-2.875 5.625 1.25" size="1.625 0.125 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_304" type="box" pos="2.125 5.500 1.25" size="0.125 0.500 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_305" type="box" pos="-1.250 5.875 1.25" size="1.500 0.125 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_306" type="box" pos="-0.875 6.125 1.25" size="0.375 0.125 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_307" type="box" pos="2.000 6.250 1.25" size="0.250 0.250 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_308" type="box" pos="0.125 6.250 1.25" size="0.125 0.250 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_309" type="box" pos="0.000 6.625 1.25" size="0.250 0.125 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_310" type="box" pos="1.875 7.125 1.25" size="0.125 0.625 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_311" type="box" pos="-0.125 7.500 1.25" size="0.375 0.250 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_312" type="box" pos="1.750 7.875 1.25" size="0.250 0.125 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+    <geom name="slam_wall_313" type="box" pos="-0.125 7.875 1.25" size="0.125 0.125 1.25" contype="1" conaffinity="1" group="2" material="wall_mat" />
+
+    <!-- Semantic household & lab furniture -->
+    <body name="living_coffee_table" pos="-3.200 1.600 0">
+      <geom name="living_coffee_table_top_vis" type="box" pos="0 0 0.490" size="0.420 0.650 0.010" contype="0" conaffinity="0" group="2" density="0" rgba="0.68 0.50 0.30 1" />
+      <geom name="living_coffee_table_top_col" type="box" pos="0 0 0.490" size="0.420 0.650 0.010" group="3" contype="1" conaffinity="3" condim="4" friction="0.8 0.02 0.002" rgba="0.68 0.50 0.30 0.4" />
+      <geom name="living_coffee_table_leg1" type="box" pos="0.380 0.610 0.240" size="0.025 0.025 0.240" contype="1" conaffinity="1" group="2" rgba="0.22 0.24 0.27 1" />
+      <geom name="living_coffee_table_leg2" type="box" pos="0.380 -0.610 0.240" size="0.025 0.025 0.240" contype="1" conaffinity="1" group="2" rgba="0.22 0.24 0.27 1" />
+      <geom name="living_coffee_table_leg3" type="box" pos="-0.380 0.610 0.240" size="0.025 0.025 0.240" contype="1" conaffinity="1" group="2" rgba="0.22 0.24 0.27 1" />
+      <geom name="living_coffee_table_leg4" type="box" pos="-0.380 -0.610 0.240" size="0.025 0.025 0.240" contype="1" conaffinity="1" group="2" rgba="0.22 0.24 0.27 1" />
+    </body>
+    <body name="hall_side_table" pos="-5.600 -23.500 0">
+      <geom name="hall_side_table_top_vis" type="box" pos="0 0 0.510" size="0.400 0.550 0.010" contype="0" conaffinity="0" group="2" density="0" rgba="0.52 0.42 0.34 1" />
+      <geom name="hall_side_table_top_col" type="box" pos="0 0 0.510" size="0.400 0.550 0.010" group="3" contype="1" conaffinity="3" condim="4" friction="0.8 0.02 0.002" rgba="0.52 0.42 0.34 0.4" />
+      <geom name="hall_side_table_leg1" type="box" pos="0.360 0.510 0.250" size="0.025 0.025 0.250" contype="1" conaffinity="1" group="2" rgba="0.22 0.24 0.27 1" />
+      <geom name="hall_side_table_leg2" type="box" pos="0.360 -0.510 0.250" size="0.025 0.025 0.250" contype="1" conaffinity="1" group="2" rgba="0.22 0.24 0.27 1" />
+      <geom name="hall_side_table_leg3" type="box" pos="-0.360 0.510 0.250" size="0.025 0.025 0.250" contype="1" conaffinity="1" group="2" rgba="0.22 0.24 0.27 1" />
+      <geom name="hall_side_table_leg4" type="box" pos="-0.360 -0.510 0.250" size="0.025 0.025 0.250" contype="1" conaffinity="1" group="2" rgba="0.22 0.24 0.27 1" />
+    </body>
+
+    <!-- Real dynamic manipulable objects -->
+    <body name="blue_cup" pos="-3.060 1.380 0.555">
+      <freejoint name="blue_cup_free" />
+      <geom name="blue_cup_vis" type="cylinder" size="0.036 0.052" contype="0" conaffinity="0" group="2" density="0" rgba="0.14 0.42 0.88 1" />
+      <geom name="blue_cup_col" type="cylinder" size="0.036 0.052" group="3" mass="0.16" condim="6" friction="1.1 0.02 0.002" solref="0.005 1" rgba="0.14 0.42 0.88 0.45" />
+    </body>
+    <body name="red_hot_cup" pos="-3.060 1.570 0.555">
+      <freejoint name="red_hot_cup_free" />
+      <geom name="red_hot_cup_vis" type="cylinder" size="0.036 0.052" contype="0" conaffinity="0" group="2" density="0" rgba="0.88 0.14 0.12 1" />
+      <geom name="red_hot_cup_col" type="cylinder" size="0.036 0.052" group="3" mass="0.16" condim="6" friction="1.1 0.02 0.002" solref="0.005 1" rgba="0.88 0.14 0.12 0.45" />
+    </body>
+    <body name="green_bottle" pos="-3.100 1.160 0.585">
+      <freejoint name="green_bottle_free" />
+      <geom name="green_bottle_body_vis" type="cylinder" size="0.030 0.082" contype="0" conaffinity="0" group="2" density="0" rgba="0.14 0.72 0.34 1" />
+      <geom name="green_bottle_cap_vis" type="cylinder" pos="0 0 0.094" size="0.016 0.012" contype="0" conaffinity="0" group="2" density="0" rgba="0.95 0.95 0.96 1" />
+      <geom name="green_bottle_col" type="cylinder" size="0.030 0.082" group="3" mass="0.22" condim="6" friction="0.9 0.02 0.002" solref="0.005 1" rgba="0.14 0.72 0.34 0.45" />
+    </body>
+    <body name="yellow_banana" pos="-3.050 1.760 0.555">
+      <freejoint name="yellow_banana_free" />
+      <geom name="yellow_banana_vis" type="mesh" mesh="banana_visual" material="banana_mat" group="2" contype="0" conaffinity="0" density="0" />
+      <geom name="yellow_banana_col_0" type="mesh" mesh="banana_collision_00" group="3" mass="0.012" condim="6" friction="1.1 0.02 0.002" solref="0.005 1" rgba="0.95 0.85 0.15 0.4" />
+      <geom name="yellow_banana_col_1" type="mesh" mesh="banana_collision_01" group="3" mass="0.012" condim="6" friction="1.1 0.02 0.002" solref="0.005 1" rgba="0.95 0.85 0.15 0.4" />
+      <geom name="yellow_banana_col_2" type="mesh" mesh="banana_collision_02" group="3" mass="0.012" condim="6" friction="1.1 0.02 0.002" solref="0.005 1" rgba="0.95 0.85 0.15 0.4" />
+      <geom name="yellow_banana_col_3" type="mesh" mesh="banana_collision_03" group="3" mass="0.012" condim="6" friction="1.1 0.02 0.002" solref="0.005 1" rgba="0.95 0.85 0.15 0.4" />
+      <geom name="yellow_banana_col_4" type="mesh" mesh="banana_collision_04" group="3" mass="0.012" condim="6" friction="1.1 0.02 0.002" solref="0.005 1" rgba="0.95 0.85 0.15 0.4" />
+      <geom name="yellow_banana_col_5" type="mesh" mesh="banana_collision_05" group="3" mass="0.012" condim="6" friction="1.1 0.02 0.002" solref="0.005 1" rgba="0.95 0.85 0.15 0.4" />
+    </body>
+    <body name="medicine_box" pos="-5.450 -23.450 0.555">
+      <freejoint name="medicine_box_free" />
+      <geom name="medicine_box_vis" type="box" size="0.045 0.032 0.025" contype="0" conaffinity="0" group="2" density="0" rgba="0.95 0.95 0.97 1" />
+      <geom name="medicine_box_col" type="box" size="0.045 0.032 0.025" group="3" mass="0.14" condim="6" friction="1.0 0.02 0.002" solref="0.005 1" rgba="0.95 0.95 0.97 0.45" />
+    </body>
+    <body name="soup_can" pos="-5.500 -23.700 0.585">
+      <freejoint name="soup_can_free" />
+      <geom name="soup_can_vis" type="mesh" mesh="tomato_soup_can_visual" material="tomato_soup_can_mat" group="2" contype="0" conaffinity="0" density="0" />
+      <geom name="soup_can_col" type="mesh" mesh="tomato_soup_can_collision_00" group="3" mass="0.28" condim="6" friction="1.0 0.02 0.002" solref="0.005 1" rgba="0.85 0.2 0.2 0.4" />
+    </body>
+
+    <!-- Elevator door & reachable button panel -->
+    <body name="elevator_f1" pos="2.100 -19.550 0" euler="0 0 -1.5708">
+      <!-- Elevator metal door frame & doors -->
+      <geom name="elevator_f1_door_left" type="box" pos="-0.06 0.34 1.10" size="0.04 0.33 1.10" contype="1" conaffinity="1" group="2" rgba="0.58 0.62 0.68 1" />
+      <geom name="elevator_f1_door_right" type="box" pos="-0.06 -0.34 1.10" size="0.04 0.33 1.10" contype="1" conaffinity="1" group="2" rgba="0.58 0.62 0.68 1" />
+      <geom name="elevator_f1_frame_top" type="box" pos="-0.04 0 2.26" size="0.06 0.85 0.08" contype="0" conaffinity="0" group="2" density="0" rgba="0.30 0.33 0.38 1" />
+      <!-- Call button panel on right side (reachable by PiPER X at z=0.88m) -->
+      <geom name="elevator_f1_panel_plate" type="box" pos="0.00 -0.82 0.88" size="0.02 0.07 0.14" contype="1" conaffinity="3" group="2" rgba="0.20 0.22 0.26 1" />
+      <geom name="elevator_f1_btn_up" type="box" pos="0.025 -0.82 0.93" size="0.012 0.024 0.024" contype="1" conaffinity="3" group="2" rgba="0.15 0.85 0.35 1" />
+      <geom name="elevator_f1_btn_down" type="box" pos="0.025 -0.82 0.83" size="0.012 0.024 0.024" contype="1" conaffinity="3" group="2" rgba="0.92 0.55 0.15 1" />
+      <site name="elevator_f1_btn_up_site" pos="0.038 -0.82 0.93" size="0.01" group="4" rgba="0.1 1 0.2 0.5" />
+      <site name="elevator_f1_btn_down_site" pos="0.038 -0.82 0.83" size="0.01" group="4" rgba="1 0.6 0.1 0.5" />
+    </body>
+
+    <!-- Walking family / crowd NPCs -->
+    <body name="human_owner" mocap="true" pos="-1.500 -0.600 0.000">
+      <geom name="human_owner_col" type="cylinder" size="0.22 0.85" pos="0 0 0.85" group="3" contype="1" conaffinity="1" rgba="0.9 0.4 0.1 0.3" />
+      <geom name="human_owner_leg_l" type="capsule" fromto="0 0.10 0.08 0 0.09 0.82" size="0.075" rgba="0.14 0.22 0.36 1" contype="0" conaffinity="0" group="2" density="0" />
+      <geom name="human_owner_leg_r" type="capsule" fromto="0 -0.10 0.08 0 -0.09 0.82" size="0.075" rgba="0.14 0.22 0.36 1" contype="0" conaffinity="0" group="2" density="0" />
+      <geom name="human_owner_torso" type="cylinder" size="0.16 0.28" pos="0 0 1.14" rgba="0.90 0.34 0.14 1" contype="0" conaffinity="0" group="2" density="0" />
+      <geom name="human_owner_arm_l" type="capsule" fromto="0 0.21 1.34 0 0.22 0.84" size="0.05" rgba="0.90 0.34 0.14 1" contype="0" conaffinity="0" group="2" density="0" />
+      <geom name="human_owner_arm_r" type="capsule" fromto="0 -0.21 1.34 0 -0.22 0.84" size="0.05" rgba="0.90 0.34 0.14 1" contype="0" conaffinity="0" group="2" density="0" />
+      <geom name="human_owner_head" type="sphere" size="0.115" pos="0 0 1.58" rgba="0.90 0.75 0.62 1" contype="0" conaffinity="0" group="2" density="0" />
+      <geom name="human_owner_visor" type="box" size="0.055 0.085 0.035" pos="0.11 0 1.60" rgba="0.14 0.14 0.18 1" contype="0" conaffinity="0" group="2" density="0" />
+      <geom name="human_owner_belt" type="cylinder" size="0.165 0.045" pos="0 0 0.88" rgba="0.98 0.80 0.12 1" contype="0" conaffinity="0" group="2" density="0" />
+    </body>
+    <body name="human_crowd_0" mocap="true" pos="2.400 -10.000 0.000">
+      <geom name="human_crowd_0_col" type="cylinder" size="0.22 0.85" pos="0 0 0.85" group="3" contype="1" conaffinity="1" rgba="0.9 0.4 0.1 0.3" />
+      <geom name="human_crowd_0_leg_l" type="capsule" fromto="0 0.10 0.08 0 0.09 0.82" size="0.075" rgba="0.14 0.22 0.36 1" contype="0" conaffinity="0" group="2" density="0" />
+      <geom name="human_crowd_0_leg_r" type="capsule" fromto="0 -0.10 0.08 0 -0.09 0.82" size="0.075" rgba="0.14 0.22 0.36 1" contype="0" conaffinity="0" group="2" density="0" />
+      <geom name="human_crowd_0_torso" type="cylinder" size="0.16 0.28" pos="0 0 1.14" rgba="0.22 0.45 0.72 1" contype="0" conaffinity="0" group="2" density="0" />
+      <geom name="human_crowd_0_arm_l" type="capsule" fromto="0 0.21 1.34 0 0.22 0.84" size="0.05" rgba="0.22 0.45 0.72 1" contype="0" conaffinity="0" group="2" density="0" />
+      <geom name="human_crowd_0_arm_r" type="capsule" fromto="0 -0.21 1.34 0 -0.22 0.84" size="0.05" rgba="0.22 0.45 0.72 1" contype="0" conaffinity="0" group="2" density="0" />
+      <geom name="human_crowd_0_head" type="sphere" size="0.115" pos="0 0 1.58" rgba="0.90 0.75 0.62 1" contype="0" conaffinity="0" group="2" density="0" />
+      <geom name="human_crowd_0_visor" type="box" size="0.055 0.085 0.035" pos="0.11 0 1.60" rgba="0.14 0.14 0.18 1" contype="0" conaffinity="0" group="2" density="0" />
+      
+    </body>
+  </worldbody>
+
+  <contact>
+    <exclude body1="robot_base" body2="arm_pedestal" />
+    <exclude body1="robot_base" body2="arm_link00" />
+    <exclude body1="robot_base" body2="cargo_basket" />
+    <exclude body1="arm_pedestal" body2="arm_link00" />
+    <exclude body1="arm_link00" body2="arm_link01" />
+    <exclude body1="arm_link01" body2="arm_link02" />
+    <exclude body1="arm_link02" body2="arm_link03" />
+    <exclude body1="arm_link03" body2="arm_link04" />
+    <exclude body1="arm_link04" body2="arm_link05" />
+    <exclude body1="arm_link05" body2="arm_link06" />
+    <exclude body1="arm_link06" body2="piperx_flange_link" />
+    <exclude body1="arm_link06" body2="piperx_gripper_base" />
+    <exclude body1="piperx_flange_link" body2="piperx_gripper_base" />
+    <exclude body1="piperx_gripper_base" body2="arm_finger_a" />
+    <exclude body1="piperx_gripper_base" body2="arm_finger_b" />
+    <exclude body1="arm_finger_a" body2="arm_finger_b" />
+  </contact>
+
+  <equality>
+    <joint name="piperx_finger_coupling" joint1="arm_finger_a" joint2="arm_finger_b" polycoef="0 1 0 0 0" solref="0.005 1" />
+  </equality>
+
+  <actuator>
+    <!-- Planar base velocity/position control via damped actuators -->
+    <position name="act_base_x" joint="base_x" kp="500" kv="90" forcerange="-320 320" />
+    <position name="act_base_y" joint="base_y" kp="500" kv="90" forcerange="-320 320" />
+    <position name="act_base_yaw" joint="base_yaw" kp="180" kv="35" forcerange="-140 140" />
+
+    <!-- PiPER X 6-DOF Arm + Parallel Gripper -->
+    <position name="act_arm_joint1" joint="arm_joint1" kp="800" kv="35" ctrlrange="-2.6179938 2.6179938" forcerange="-100 100" />
+    <position name="act_arm_joint2" joint="arm_joint2" kp="800" kv="35" ctrlrange="0 3.1415926" forcerange="-100 100" />
+    <position name="act_arm_joint3" joint="arm_joint3" kp="700" kv="30" ctrlrange="-2.9670597 0" forcerange="-100 100" />
+    <position name="act_arm_joint4" joint="arm_joint4" kp="500" kv="25" ctrlrange="-1.553343 1.553343" forcerange="-100 100" />
+    <position name="act_arm_joint5" joint="arm_joint5" kp="450" kv="22" ctrlrange="-1.553343 1.553343" forcerange="-100 100" />
+    <position name="act_arm_joint6" joint="arm_joint6" kp="350" kv="18" ctrlrange="-2.9670597 2.9670597" forcerange="-100 100" />
+    <position name="act_arm_finger_a" joint="arm_finger_a" kp="1400" kv="16" ctrlrange="0 0.05" forcerange="-40 40" />
+    <position name="act_arm_finger_b" joint="arm_finger_b" kp="1400" kv="16" ctrlrange="0 0.05" forcerange="-40 40" />
+  </actuator>
+
+  <keyframe>
+    <key name="home" qpos="-2.150 1.550 3.1416 0.0 0.85 -1.30 0.45 0.0 0.0 0.038 0.038 -3.060 1.380 0.555 1 0 0 0 -3.060 1.570 0.555 1 0 0 0 -3.100 1.160 0.585 1 0 0 0 -3.050 1.760 0.555 1 0 0 0 -5.450 -23.450 0.555 1 0 0 0 -5.500 -23.700 0.585 1 0 0 0" />
+  </keyframe>
+</mujoco>

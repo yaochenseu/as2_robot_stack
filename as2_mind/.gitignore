@@ -1,0 +1,8 @@
+config/secrets.env
+data/
+.venv/
+__pycache__/
+.pytest_cache/
+*.pyc
+*.sqlite*
+.DS_Store

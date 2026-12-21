@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AS2 自主导航控制台</title>
+<link rel="stylesheet" href="/static/style.css?v=22">
+<style>
+.floor-ctrl { display: flex; flex-direction: column; gap: 8px; margin-top: 8px; }
+.floor-row { display: flex; gap: 8px; align-items: center; }
+.floor-select {
+  flex: 1; min-width: 0;
+  background: #151e30; border: 1px solid var(--border-hi); color: var(--text);
+  border-radius: 8px; padding: 7px 9px; font-size: 12.5px; font-family: var(--font-mono);
+  outline: none;
+}
+.floor-select:focus { border-color: var(--cyan); }
+.floor-select:disabled { opacity: 0.45; cursor: not-allowed; }
+.floor-check {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 12px; color: var(--muted); cursor: pointer; user-select: none;
+}
+.floor-check input { accent-color: var(--cyan); cursor: pointer; }
+.floor-btn { flex: 0 0 auto; padding: 7px 12px; font-size: 12.5px; }
+.floor-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+.floor-hint {
+  font-size: 11px; color: var(--dim); line-height: 1.4;
+  padding: 5px 8px; border-radius: 7px;
+  background: rgba(15, 23, 42, 0.55); border: 1px dashed var(--border);
+}
+</style>
+</head>
+<body>
+<div id="err"></div>
+<div id="main">
+  <div id="mapWrap">
+    <canvas id="view"></canvas>
+
+    <!-- 顶部悬浮玻璃遥测条 -->
+    <div id="topbar">
+      <span id="dot" class="dot"></span>
+      <span id="statusTop" class="badge st-idle">--</span>
+      <span id="floorTop" class="badge st-idle">单层</span>
+      <span id="poseTop" class="mono">等待位姿...</span>
+      <span id="precTop" class="prec-pill" style="display:none">精确模式</span>
+      <span id="connTop" class="conn-label">未连接</span>
+    </div>
+
+    <!-- 右上悬浮地图工具栏 -->
+    <div id="mapTools">
+      <button id="btnZoomIn" class="tool-btn" title="放大">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+      </button>
+      <button id="btnZoomOut" class="tool-btn" title="缩小">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/></svg>
+      </button>
+      <button id="btnFit" class="tool-btn" title="回到全图">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
+      </button>
+      <button id="btnFollow" class="tool-btn" title="视角跟随机器人">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>
+        <span>跟随</span>
+      </button>
+    </div>
+
+    <!-- 左下悬浮图例 -->
+    <div id="legendBox">
+      <span class="leg-item"><i class="lg robot"></i>机器人</span>
+      <span class="leg-item"><i class="lg goal"></i>目标</span>
+      <span class="leg-item"><i class="lg path"></i>路径</span>
+      <span class="leg-item"><i class="lg cloud"></i>点云</span>
+      <span class="leg-item"><i class="lg map"></i>地图</span>
+    </div>
+  </div>
+
+  <!-- 右侧使命控制栏 -->
+  <aside id="hud">
+    <header class="hud-header">
+      <div class="brand">
+        <span class="brand-icon">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="4" y="7" width="16" height="10" rx="3"/>
+            <path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+            <path d="M7 17v3M17 17v3"/>
+            <circle cx="9.5" cy="12" r="1" fill="currentColor"/>
+            <circle cx="14.5" cy="12" r="1" fill="currentColor"/>
+          </svg>
+        </span>
+        <div>
+          <div class="brand-title">AS2 自主导航控制台</div>
+          <div class="brand-sub">MISSION CONTROL · ROS2</div>
+        </div>
+      </div>
+      <span id="ws" class="conn-pill">未连接</span>
+    </header>
+
+    <!-- 遥测状态卡 -->
+    <section class="card">
+      <div class="card-head">
+        <span class="card-title">实时遥测</span>
+      </div>
+      <div class="tiles">
+        <div class="tile">
+          <span class="tile-label">实时位姿</span>
+          <b id="pose" class="tile-val mono">--</b>
+        </div>
+        <div class="tile">
+          <span class="tile-label">目标点</span>
+          <b id="goal" class="tile-val mono">--</b>
+        </div>
+        <div class="tile">
+          <span class="tile-label">目标距离</span>
+          <b id="dist" class="tile-val mono">--</b>
+        </div>
+        <div class="tile">
+          <span class="tile-label">当前状态</span>
+          <b id="status" class="tile-val">--</b>
+        </div>
+      </div>
+      <div id="relocmsg" class="msg-banner">--</div>
+    </section>
+
+    <!-- 导航与控制卡 -->
+    <section class="card">
+      <div class="card-head">
+        <span class="card-title">导航控制</span>
+      </div>
+
+      <div class="btns">
+        <button id="btnStart" class="btn btn-start">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor"><polygon points="6,4 20,12 6,20"/></svg>
+          开始导航
+        </button>
+        <button id="btnStop" class="btn btn-stop">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>
+          停止
+        </button>
+      </div>
+
+      <div class="btns">
+        <button id="btnEstop" class="btn btn-estop">急停 E-STOP</button>
+        <button id="btnResume" class="btn btn-resume">解除急停</button>
+      </div>
+
+      <button id="btnPrecision" type="button" class="prec-card" aria-pressed="false">
+        <div class="prec-info">
+          <div class="prec-title">精确到点模式</div>
+          <div id="precSub" class="prec-sub">关闭 · 标准 ≤25cm</div>
+        </div>
+        <span class="switch" aria-hidden="true"><span class="switch-knob"></span></span>
+      </button>
+
+      <div class="ctrl-block">
+        <div class="ctrl-row">
+          <span class="ctrl-label">速度上限</span>
+          <span id="spd" class="mono ctrl-meta">0.50 m/s</span>
+        </div>
+        <div class="slider-row">
+          <input id="speed" type="range" min="0.1" max="0.5" step="0.05" value="0.5">
+          <b id="speedv" class="val-pill mono">0.50</b>
+        </div>
+      </div>
+
+      <div class="ctrl-block">
+        <div class="ctrl-row">
+          <span class="ctrl-label">目标朝向 (°)</span>
+          <b id="yawv" class="val-pill mono">不约束</b>
+        </div>
+        <div class="yaw-input-row">
+          <input id="yawdeg" type="number" min="0" max="360" step="1" placeholder="输入 0–360°（留空不约束）">
+        </div>
+        <div class="yaw-chips" id="yawChips">
+          <button type="button" class="yaw-chip" data-yaw="0">0°</button>
+          <button type="button" class="yaw-chip" data-yaw="90">90°</button>
+          <button type="button" class="yaw-chip" data-yaw="180">180°</button>
+          <button type="button" class="yaw-chip" data-yaw="270">270°</button>
+          <button type="button" class="yaw-chip active" data-yaw="">不约束</button>
+        </div>
+      </div>
+
+      <div class="btns">
+        <button id="btnReloc" class="btn btn-tool">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg>
+          <span id="relocBtnTxt">自动重定位</span>
+        </button>
+        <button id="btnClear" class="btn btn-tool">清除目标</button>
+      </div>
+    </section>
+
+    <!-- 跨楼层 / 电梯状态卡 -->
+    <section class="card" id="floorCard">
+      <div class="card-head">
+        <span class="card-title">跨楼层 / 电梯状态</span>
+        <span id="fsmEnabledBadge" class="badge st-idle">未启用（单层模式）</span>
+      </div>
+      <div class="tiles">
+        <div class="tile">
+          <span class="tile-label">当前楼层</span>
+          <b id="floorId" class="tile-val mono">--</b>
+        </div>
+        <div class="tile">
+          <span class="tile-label">状态机</span>
+          <b id="fsmState" class="tile-val mono">--</b>
+        </div>
+        <div class="tile" style="grid-column: span 2;">
+          <span class="tile-label">最近 ZUPT ΔZ</span>
+          <b id="fsmDz" class="tile-val mono">--</b>
+        </div>
+      </div>
+      <div id="fsmMsg" class="msg-banner">--</div>
+      <div class="floor-ctrl">
+        <div class="floor-row">
+          <select id="floorSelect" class="floor-select" disabled>
+            <option value="">-- 无楼层 --</option>
+          </select>
+          <button id="btnSwitchFloor" type="button" class="btn btn-tool floor-btn" disabled>切换楼层</button>
+        </div>
+        <label class="floor-check">
+          <input id="chkUsePrior" type="checkbox" checked disabled>
+          <span>使用电梯口先验</span>
+        </label>
+        <div id="fsmDisabledHint" class="floor-hint">floors_registry.yaml 当前为 enabled: false（单层模式），建图完成并启用后可手动/自动跨楼层切层。</div>
+      </div>
+    </section>
+
+    <!-- 标记点卡 -->
+    <section class="card">
+      <div class="card-head">
+        <div class="card-title-wrap">
+          <span class="card-title">标记点</span>
+          <span id="pointCount" class="count-badge mono">0</span>
+        </div>
+        <div style="display:flex;gap:6px;">
+          <button id="btnRecordPose" class="btn-mini">+ 当前位姿</button>
+          <button id="btnRecord" class="btn-mini">+ 地图标记</button>
+        </div>
+      </div>
+      <div id="pointList" class="plist"></div>
+    </section>
+
+    <!-- 交互提示 -->
+    <footer class="hints">
+      <div><b>左键</b> 设目标</div>
+      <div><b>拖拽</b> 移目标</div>
+      <div><b>中键</b> 平移地图</div>
+      <div><b>滚轮</b> 缩放视野</div>
+    </footer>
+  </aside>
+</div>
+<script src="/static/app.js?v=24"></script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+=== lidar_localization_ros2 ===
+origin	https://github.com/rsasaki0109/lidar_localization_ros2.git (fetch)
+5373ff823364f5e683e9f2a7a54477b82b130822
+=== ndt_omp_ros2 ===
+origin	https://github.com/rsasaki0109/ndt_omp_ros2.git (fetch)
+5a207b12d18281c4daf81b30254cdc004c217d01
+=== PCT-SCAN-ROS2 ===
+origin	https://github.com/yagami-light7/PCT-SCAN-ROS2.git (fetch)
+1cf45a1c12ca785ce533293302be09d51daf0ccb

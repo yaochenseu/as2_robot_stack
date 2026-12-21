@@ -1,0 +1,15 @@
+{
+  "resolution": 0.05,
+  "width": 1180,
+  "height": 1060,
+  "x0": -46.0,
+  "y0": -7.0,
+  "x1": 13.0,
+  "y1": 46.0,
+  "dzmin": 0.3,
+  "dzmax": 1.4,
+  "wall_dzmin": 1.1,
+  "wall_dzmax": 1.95,
+  "ground_first": true,
+  "floor_id": "floor5"
+}
